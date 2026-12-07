@@ -38,6 +38,9 @@ params_szifi_default = {
 "n_inpaint": 100, #number of iterations for diffusive inpainting for point sources
 "inpaint_type": "diffusive", #"diffusive" (exact, matches szifi), "diffusive_jax" (GPU Jacobi), "orphics"
 "inpaint": True, #if True, point sources are inpainted
+"inpaint_noise_blend": True, #if True (default), the original map is blended back into the inpainted holes of the noise map with a cosine taper
+                             #before the power spectra are estimated; False uses the inpainted noise map as it is, which is what szifi did
+                             #before the blending was introduced (2025-05) and reproduces catalogues made with those versions
 "lsep": 3000,
 "max_radius_mask_arcmin": np.inf, #Maximum radius in arcmin to mask around clusters
 "min_radius_mask_arcmin": 0., #Maximum radius in arcmin to mask around clusters. Should be informed by the beam widths.

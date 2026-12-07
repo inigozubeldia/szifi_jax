@@ -251,8 +251,9 @@ class cluster_finder:
 
                     # Vectorized blend: compute blend weights once, apply to all freqs
                     # blend_multi handles jnp/np conversions internally
-                    self.t_noi = maps.circular_cosine_blend_adaptive_multi(
-                        t_noi_original, self.t_noi, self.mask_point, inner_zero_frac=0.)
+                    if self.params_szifi.get("inpaint_noise_blend",True):
+                        self.t_noi = maps.circular_cosine_blend_adaptive_multi(
+                            t_noi_original, self.t_noi, self.mask_point, inner_zero_frac=0.)
                     self.t_noi = maps.filter_tmap(self.t_noi,self.pix,self.params_szifi["lrange"],filter_mask=self.filter_mask)
 
                 #Estimate channel cross-spectra
